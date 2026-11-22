@@ -1,0 +1,55 @@
+{
+  "scope": "semi-synthetic stand-in from published summary statistics; NOT real participant data",
+  "generator": {
+    "seed": 0,
+    "n_per_cohort": 80
+  },
+  "n_subjects": 240,
+  "n_features": 12,
+  "per_view": {
+    "clinical": {
+      "n_features": 4,
+      "eta2_pre_mean": 0.043807340059783324,
+      "eta2_pre_max": 0.09714119257761902,
+      "eta2_post_mean": 8.266241266872847e-32,
+      "eta2_post_max": 1.531259848315214e-31,
+      "shift_pre_mean": 0.28370077829117835,
+      "shift_post_mean": 3.662868619525029e-16
+    },
+    "imaging": {
+      "n_features": 3,
+      "eta2_pre_mean": 0.03193659788184151,
+      "eta2_pre_max": 0.08341599383178873,
+      "eta2_post_mean": 3.925922675164893e-32,
+      "eta2_post_max": 6.536927352626346e-32,
+      "shift_pre_mean": 0.1935458918726468,
+      "shift_post_mean": 2.6896405627388177e-16
+    },
+    "datscan": {
+      "n_features": 2,
+      "eta2_pre_mean": 0.027884933393409,
+      "eta2_pre_max": 0.04851758667744848,
+      "eta2_post_mean": 1.116398479478935e-31,
+      "eta2_post_max": 1.955751931538988e-31,
+      "shift_pre_mean": 0.24786523141862393,
+      "shift_post_mean": 4.026871428900828e-16
+    },
+    "csf": {
+      "n_features": 3,
+      "eta2_pre_mean": 0.019631379050831694,
+      "eta2_pre_max": 0.045606339779419344,
+      "eta2_post_mean": 2.834968925757422e-32,
+      "eta2_post_max": 5.47477694602326e-32,
+      "shift_pre_mean": 0.20886540055676028,
+      "shift_post_mean": 1.9665981805990404e-16
+    }
+  },
+  "cohort_probe_accuracy_pre": 0.6666666666666666,
+  "cohort_probe_accuracy_post": 0.16666666666666666,
+  "cohort_probe_chance": 0.3333333333333333,
+  "subtype_contrast_preservation": {
+    "contrast_correlation": 0.9975034696783905,
+    "n_meaningful": 11,
+    "n_sign_flips": 0
+  }
+}

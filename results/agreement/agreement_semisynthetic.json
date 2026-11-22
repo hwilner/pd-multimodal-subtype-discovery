@@ -1,0 +1,27 @@
+{
+  "scope": "semi-synthetic stand-in from published summary statistics; NOT real participant data",
+  "generator": {
+    "seed": 0,
+    "n_per_cohort": 80,
+    "n_subtypes": 2
+  },
+  "ari_overall": 0.40943611048655204,
+  "ari_per_cohort": {
+    "BioFIND": 0.4837395248712232,
+    "PDBP": 0.447526720793402,
+    "PPMI": 0.2938700190300444
+  },
+  "label_mapping_sustain_to_consensus": {
+    "0": 0,
+    "1": 1
+  },
+  "discordance": {
+    "n_subjects": 240,
+    "n_discordant": 43,
+    "discordance_rate": 0.17916666666666667,
+    "mean_abs_z_concordant": 0.879242716501416,
+    "mean_abs_z_discordant": 0.6413993706285694,
+    "mean_stage_concordant": 4.436548223350254,
+    "mean_stage_discordant": 5.674418604651163
+  }
+}
