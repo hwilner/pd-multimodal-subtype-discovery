@@ -58,11 +58,15 @@ No real-data analysis has been run yet: it is gated on the AMP-PD Tier 2 DUA (is
 
 | Path | Contents |
 |---|---|
-| `src/pd_subtypes/` | `harmonize` (cross-cohort z-scoring + ComBat-style batch correction), `sustain` (SuStaIn-style subtype-and-stage EM), `multiview` (per-view embeddings + consensus clustering), `reproducibility` (train-in-one-cohort/assign-in-another + agreement metrics), `simulate` (synthetic multimodal multi-cohort generator with planted subtypes), `amppd` (Terra export staging: expected `<COHORT>_<view>.tsv` layout, alignment/integrity QC, feature-matrix construction; raises a clear access error when no export is present; includes a documented semi-synthetic generator from published summary statistics). |
+| `src/pd_subtypes/` | `harmonize` (cross-cohort z-scoring + ComBat-style batch correction), `sustain` (SuStaIn-style subtype-and-stage EM), `multiview` (per-view embeddings + consensus clustering), `reproducibility` (train-in-one-cohort/assign-in-another + agreement metrics), `simulate` (synthetic multimodal multi-cohort generator with planted subtypes), `amppd` (Terra export staging: expected `<COHORT>_<view>.tsv` layout, alignment/integrity QC, feature-matrix construction; raises a clear access error when no export is present; includes a documented semi-synthetic generator from published summary statistics). `harmonization_qc` (pre/post-correction batch-effect diagnostics: cohort eta^2, cohort-classification probe, subtype-contrast preservation), `agreement` (SuStaIn vs multi-view contingency, optimal label matching, discordant-subject characterization). |
 | `scripts/prepare_amppd.py` | One-command staging of a Terra export (`--terra-export`) or the semi-synthetic stand-in (`--semi-synthetic`) into per-view feature matrices + `qc_report.csv`. |
 | `scripts/run_subtyping.py` | One-command pipeline: harmonize → SuStaIn subtypes/stages → multi-view consensus comparator → cross-cohort reproducibility; writes `reports/subtype_assignments.csv` + `reports/subtyping_summary.json`. |
+| `scripts/run_harmonization_qc.py` | Issue #17 demo track: pre/post-harmonization batch-effect QC report on the semi-synthetic stand-in -> `reports/harmonization/`. |
+| `scripts/run_agreement.py` | Issue #16 demo track: SuStaIn vs multi-view agreement quantification, verified against the committed summary -> `results/agreement/`. |
 | `tests/` | Pytest suite validating the full pipeline on synthetic data (harmonization removes planted batch shifts; SuStaIn recovers planted subtypes; assignment transfers across cohorts) plus Terra-export staging tests on semi-synthetic fixtures. |
 | `reports/` | Small derived results from the semi-synthetic validation run (QC report, per-cohort subtype counts, summary metrics). Not real participant data. |
+| `reports/harmonization/` | Issue #17 demo-track QC outputs (measured pre/post batch diagnostics, semi-synthetic). |
+| `results/agreement/` | Issue #16 demo-track agreement outputs (ARI, contingency, discordance; semi-synthetic). |
 | `reports/paper1/` | Paper 1 results package (demo track): one-command regeneration of Tables 1–3 and the demo cross-cohort figure from the committed artifacts (`make_tables.py` / `make_figures.py`), byte-parity tested. |
 | `docs/` | Research status, AMP-PD data-access steps, methods scope, and contribution guidance. |
 | `.github/` | CI workflow (pytest, Python 3.10–3.12), task issue template, and repo-card PR template. |
@@ -74,7 +78,7 @@ pip install -e ".[dev]"
 python -m pytest -q
 ```
 
-Latest verification: **23 passed / 0 failed** on `main` (2026-11-18, Python 3.12; see `docs/RESULTS.md` Table 9). CI runs the same suite on Python 3.10–3.12 (`.github/workflows/ci.yml`).
+Latest verification: **37 passed / 0 failed** on `main` (2026-11-22, Python 3.12; see `docs/RESULTS.md` Table 9). CI runs the same suite on Python 3.10–3.12 (`.github/workflows/ci.yml`).
 
 ## One-command pipeline
 
