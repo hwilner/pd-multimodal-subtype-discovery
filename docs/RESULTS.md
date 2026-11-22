@@ -82,6 +82,54 @@ reports/paper1/make_figures.py`; see `reports/paper1/README.md`); byte-parity
 and artifact-consistency are enforced by `tests/test_paper1_package.py`
 (issue #15, demo track).
 
+**Table 3a. Harmonization QC on the semi-synthetic stand-in (issue #17,
+demo track).** Pre/post-correction batch-effect diagnostics per view,
+measured by `scripts/run_harmonization_qc.py` on the documented stand-in
+(**not real participant data**). Sources:
+`reports/harmonization/qc_semisynthetic.json` / `.md`; QC reporting only,
+no method changes. The real-data QC report remains the pre-registered
+Table 4 (issue-gated). Post-correction probe accuracy at/below chance is
+the expected signature of successful per-cohort moment equalization
+(train/test residual deviations are anti-correlated under CV).
+
+| View | Features | Cohort eta^2 pre (mean/max) | Cohort eta^2 post (mean/max) | Mean cohort shift pre | post |
+|---|---|---|---|---|---|
+| clinical | 4 | 0.0438 / 0.0971 | 8.27e-32 / 1.53e-31 | 0.2837 | 3.66e-16 |
+| imaging | 3 | 0.0319 / 0.0834 | 3.93e-32 / 6.54e-32 | 0.1935 | 2.69e-16 |
+| datscan | 2 | 0.0279 / 0.0485 | 1.12e-31 / 1.96e-31 | 0.2479 | 4.03e-16 |
+| csf | 3 | 0.0196 / 0.0456 | 2.83e-32 / 5.47e-32 | 0.2089 | 1.97e-16 |
+| **Pooled probe** | 12 | cohort-classification accuracy **0.6667 pre -> 0.1667 post** (chance 0.3333) | | | |
+
+Planted-subtype contrast preservation: Cohen's d pre/post correlation
+**0.9975** across the 12 features, **0 sign flips** among the 11
+meaningful (|d| > 0.2) effects — batch effects removed, biological
+contrast retained.
+
+**Table 3b. SuStaIn vs. multi-view consensus agreement on the
+semi-synthetic stand-in (issue #16, demo track).** Measured by
+`scripts/run_agreement.py`, which recomputes the deterministic pipeline
+and **refuses to write** if the recomputed headline ARI diverges from
+the committed `reports/subtyping_summary.json`. Sources:
+`results/agreement/agreement_semisynthetic.json` and
+`contingency_semisynthetic.csv` (**not real participant data**). The
+real-data agreement analysis remains the pre-registered Table 6
+(issue-gated). Discordant = labels disagree after optimal
+maximum-overlap matching of the two solutions.
+
+| Quantity | Value |
+|---|---|
+| SuStaIn vs. consensus ARI (overall) | 0.409 |
+| ARI within PPMI / PDBP / BioFIND | 0.294 / 0.448 / 0.484 |
+| Contingency (SuStaIn rows x consensus cols) | [[126, 0], [43, 71]] |
+| Discordant subjects | 43 / 240 (17.9%) |
+| Mean SuStaIn stage, concordant vs. discordant | 4.44 vs. 5.67 |
+| Mean abs(z) profile, concordant vs. discordant | 0.879 vs. 0.641 |
+
+The discordant minority is later-stage with weaker feature profiles —
+the two methods diverge exactly where the stand-in's subtype signal is
+least distinct, an interpretable triangulation pattern to revisit
+against the real-data Table 6.
+
 ## Pre-registered results (real-data, issue-gated)
 
 **Table 4. Harmonization QC report (real AMP-PD data).** _Placeholder._ Rows:
@@ -130,6 +178,7 @@ programme visit. The 2026-11-02 row reproduces the record in the root
 | 2026-11-02 | main (CI-hardening pass) | 13 passed / 0 failed / 0 skipped | 6.6 s | Python 3.11, CPU |
 | 2026-11-03 | main @ 1f92412 | **13 passed / 0 failed / 0 skipped** | 2.6 s | Python 3.12.12, CPU, numpy 2.2.5, pandas 2.3.2, scipy 1.16.2, scikit-learn 1.7.2, pytest 9.2.0 |
 | 2026-11-18 | main @ 14f212e + this change set | **23 passed / 0 failed / 0 skipped** | 2.0 s | Python 3.12.12, CPU, numpy 2.2.5, pandas 2.3.2, scipy 1.16.2, scikit-learn 1.7.2, pytest 9.2.0 |
+| 2026-11-22 | main @ 319e05f + this change set | **37 passed / 0 failed / 0 skipped** | 3.9 s | Python 3.12.12, CPU, numpy 2.2.5, pandas 2.3.2, scipy 1.16.2, scikit-learn 1.7.2, pytest 9.2.0 |
 
 Heavy compute (real AMP-PD harmonization #2/#14, SuStaIn grid #12, cross-cohort
 validation #3/#18, reproducibility re-run #19): **deferred (needs
