@@ -1,5 +1,7 @@
 """Tests for pd_subtypes.amppd staging utilities (no real AMP-PD data needed)."""
 
+import warnings
+
 import numpy as np
 import pandas as pd
 import pytest
@@ -164,3 +166,43 @@ def test_end_to_end_on_semi_synthetic(semi_synthetic, tmp_path):
     model = SuStaInModel(n_subtypes=2, n_init=6, random_state=0).fit(X)
     ari = adjusted_rand_score(semi_synthetic.subtype, model.subtype_labels_)
     assert ari > 0.6, f"ARI {ari:.3f} below threshold"
+
+
+def test_exports_that_could_not_be_staged_are_reported(tmp_path):
+    """An export file the loader skips must be named, not dropped quietly.
+
+    A cohort outside the canonical list (LCC is a planned cohort in
+    docs/RESULTS.md Table 4) is staged under its own file name, so it
+    would otherwise vanish from the analysis without a trace.
+    """
+    _write_export(tmp_path, {"PPMI": ("clinical",)})
+    df = pd.read_csv(tmp_path / "PPMI_clinical.tsv", sep="\t")
+    df.to_csv(tmp_path / "LCC_clinical.tsv", sep="\t", index=False)
+    with pytest.warns(UserWarning, match="were NOT staged") as record:
+        views = amppd.load_terra_export(tmp_path)
+    message = str(record[0].message)
+    assert "LCC_clinical.tsv" in message
+    # The canonical export is still staged; only the extra file is reported.
+    assert set(views["cohort"].unique()) == {"PPMI"}
+
+
+def test_canonical_export_directory_does_not_warn(tmp_path):
+    """A fully canonical export directory must not raise the staging warning.
+
+    Args:
+        tmp_path: tmp path.
+    """
+    _write_export(tmp_path, {"PPMI": amppd.VIEWS})
+    with warnings.catch_warnings(record=True) as record:
+        warnings.simplefilter("always")
+        amppd.load_terra_export(tmp_path)
+    assert not [w for w in record if "were NOT staged" in str(w.message)]
+
+
+def test_missing_export_error_names_the_unrecognised_files(tmp_path):
+    """The not-found error must say which files were present but unusable."""
+    df = pd.DataFrame({"subject_id": ["0001"], "x": [1.0]})
+    df.to_csv(tmp_path / "LCC_clinical.tsv", sep="\t", index=False)
+    with pytest.raises(amppd.AMPPDDataNotFoundError) as excinfo:
+        amppd.load_terra_export(tmp_path)
+    assert "LCC_clinical.tsv" in str(excinfo.value)
