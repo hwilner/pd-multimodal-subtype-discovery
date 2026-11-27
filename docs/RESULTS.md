@@ -179,6 +179,12 @@ programme visit. The 2026-11-02 row reproduces the record in the root
 | 2026-11-03 | main @ 1f92412 | **13 passed / 0 failed / 0 skipped** | 2.6 s | Python 3.12.12, CPU, numpy 2.2.5, pandas 2.3.2, scipy 1.16.2, scikit-learn 1.7.2, pytest 9.2.0 |
 | 2026-11-18 | main @ 14f212e + this change set | **23 passed / 0 failed / 0 skipped** | 2.0 s | Python 3.12.12, CPU, numpy 2.2.5, pandas 2.3.2, scipy 1.16.2, scikit-learn 1.7.2, pytest 9.2.0 |
 | 2026-11-22 | main @ 319e05f + this change set | **37 passed / 0 failed / 0 skipped** | 3.9 s | Python 3.12.12, CPU, numpy 2.2.5, pandas 2.3.2, scipy 1.16.2, scikit-learn 1.7.2, pytest 9.2.0 |
+| 2026-11-27 | main @ 9739d50 + this change set | **51 passed / 0 failed / 0 skipped** | 16.4 s | Python 3.11.2, CPU, numpy 2.4.6, pandas 3.1.1, scipy 1.17.1, scikit-learn 1.9.1, pytest 9.2.0 |
+
+The 2026-11-27 run was executed in a fresh clone of the repository, and the
+14 tests it added were verified to be able to fail (9 of them fail against the
+pre-fix source). The committed semi-synthetic artifacts regenerated
+byte-identically under this change set.
 
 Heavy compute (real AMP-PD harmonization #2/#14, SuStaIn grid #12, cross-cohort
 validation #3/#18, reproducibility re-run #19): **deferred (needs
