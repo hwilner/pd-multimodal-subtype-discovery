@@ -78,7 +78,7 @@ pip install -e ".[dev]"
 python -m pytest -q
 ```
 
-Latest verification: **51 passed / 0 failed** on `main` (2026-11-27, Python 3.11; see `docs/RESULTS.md` Table 9). CI runs the same suite on Python 3.10–3.12 (`.github/workflows/ci.yml`).
+Latest verification: **72 passed / 0 failed** on `main` + the 2026-11-27 reproducibility-thresholds change set (Python 3.12; see `docs/RESULTS.md` Table 9). CI runs the same suite on Python 3.10–3.12 (`.github/workflows/ci.yml`).
 
 ## One-command pipeline
 
@@ -107,6 +107,7 @@ Parkinson's disease, AMP-PD, PPMI, subtyping, SuStaIn, multi-omics, reproducible
 - [Introduction for new readers](docs/INTRODUCTION.md)
 - [Extended introduction (no background required)](docs/EXTENDED_INTRODUCTION.md)
 - [Methods: decisions and rationale](docs/METHODS.md)
+- [Proposed cross-cohort reproducibility thresholds](docs/REPRODUCIBILITY_THRESHOLDS.md) (issue #18; pending owner adoption)
 - [Results (captioned tables and figures)](docs/RESULTS.md)
 - [AMP-PD data access](docs/DATA_ACCESS.md)
 - [Contributing](CONTRIBUTING.md)

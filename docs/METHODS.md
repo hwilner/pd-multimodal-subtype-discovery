@@ -32,9 +32,10 @@ new to you.
 data*): 240 subjects × 3 cohorts, 12 features, 2 planted subtypes recovered;
   cross-cohort assignment ARI 0.95 (PDBP) / 1.0 (BioFIND), signature
   correlations ≥ 0.99 — see `reports/subtyping_summary.json`.
-- **Tests**: 10 green pytest tests covering harmonization (removes planted
+- **Tests**: 72 green pytest tests covering harmonization (removes planted
   batch shifts), SuStaIn (recovers planted subtypes), cross-cohort transfer,
-  and Terra staging.
+  Terra staging, input-contract enforcement, and the proposed
+  reproducibility decision rule.
 
 ### Intended (blocked on data access or future work)
 
@@ -123,7 +124,11 @@ A method could shuffle borderline subjects (lowering ARI) yet preserve the
 biological meaning of each subtype (high signature correlation) — the two
 metrics together separate "labels unstable" from "biology doesn't replicate."
 In the semi-synthetic run: ARI 0.95/1.0 with signature correlations
-0.99/0.997.
+0.99/0.997. The proposed acceptance thresholds — what counts as *replicated*,
+*partially replicated*, or *not replicated*, and the freeze rule that keeps
+them honest — are pre-registered as a proposal in
+[REPRODUCIBILITY_THRESHOLDS.md](REPRODUCIBILITY_THRESHOLDS.md) (issue #18;
+pending owner adoption).
 
 ### How the number of subtypes *k* is chosen
 
@@ -239,7 +244,7 @@ how cohort and subtype distributions overlap before claiming success.
 
 ```bash
 pip install -e ".[dev]"
-python -m pytest -q                                    # 10 tests
+python -m pytest -q                                    # 72 tests
 python scripts/prepare_amppd.py --semi-synthetic --out data/prepared
 python scripts/run_subtyping.py --prepared data/prepared   # writes reports/
 ```
