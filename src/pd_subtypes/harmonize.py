@@ -7,8 +7,53 @@ multimodal feature matrices (clinical, imaging, DaTscan, CSF).
 
 from __future__ import annotations
 
+from collections.abc import Sequence
+
 import numpy as np
 import pandas as pd
+
+
+def _align_cohort_labels(
+    features: pd.DataFrame, cohort: pd.Series | Sequence | np.ndarray
+) -> pd.Series:
+    """Align cohort labels to the rows of a feature matrix.
+
+    A ``pd.Series`` is aligned by subject label, so the order of the labels
+    does not matter; any other sequence is taken positionally.
+
+    Every row of the feature matrix must end up with a cohort label. A
+    subject without one cannot be placed in any cohort block, and the
+    harmonization routines would otherwise treat it as a silent
+    special case: within-cohort z-scoring would leave it untransformed
+    (on a completely different scale from every other row) and ComBat-style
+    correction would leave it holding uninitialized memory. Failing loudly
+    is the only safe option.
+
+    Args:
+        features: Rows are subjects, columns are features.
+        cohort: Cohort label per subject.
+
+    Returns:
+        Cohort label per row of ``features``, indexed by
+        ``features.index``.
+
+    Raises:
+        ValueError: If some rows of ``features`` have no cohort label.
+    """
+    labels = pd.Series(cohort, index=features.index)
+    unlabeled = labels.index[labels.isna()]
+    if len(unlabeled) > 0:
+        preview = ", ".join(str(subject) for subject in unlabeled[:5])
+        if len(unlabeled) > 5:
+            preview += ", ..."
+        raise ValueError(
+            f"{len(unlabeled)} of {len(labels)} subjects have no cohort "
+            f"label: {preview}. Every subject must be assigned to exactly "
+            "one cohort before harmonization; harmonizing an unlabelled "
+            "subject would leave it on a different scale from the rest of "
+            "the cohort."
+        )
+    return labels
 
 
 def zscore_within_cohort(
@@ -23,8 +68,11 @@ def zscore_within_cohort(
 
     Returns:
         Feature matrix with per-cohort mean 0 and std 1 per feature.
+
+    Raises:
+        ValueError: If some rows of ``features`` have no cohort label.
     """
-    cohort = pd.Series(cohort, index=features.index)
+    cohort = _align_cohort_labels(features, cohort)
     out = features.copy().astype(float)
     for c in cohort.unique():
         mask = cohort == c
@@ -54,9 +102,12 @@ def combat_batch_correction(
 
     Returns:
         Batch-corrected feature matrix.
+
+    Raises:
+        ValueError: If some rows of ``features`` have no cohort label.
     """
     X = features.to_numpy(dtype=float)
-    cohort = pd.Series(cohort, index=features.index).to_numpy()
+    cohort = _align_cohort_labels(features, cohort).to_numpy()
     n, _ = X.shape
 
     # Optional biological signal (from covariates) to preserve.
@@ -73,6 +124,9 @@ def combat_batch_correction(
     pooled_std = resid.std(axis=0, ddof=0) + eps
 
     corrected = np.empty_like(X)
+    # Every row is covered by exactly one cohort block: the cohort labels
+    # were validated above, so no row is left holding the uninitialized
+    # memory that np.empty_like hands out.
     for c in np.unique(cohort):
         mask = cohort == c
         R = resid[mask]
@@ -99,6 +153,9 @@ def harmonize(
 
     Returns:
         Harmonized, globally standardized feature matrix.
+
+    Raises:
+        ValueError: If some rows of ``features`` have no cohort label.
     """
     corrected = combat_batch_correction(features, cohort, covariates=covariates)
     return (corrected - corrected.mean()) / (corrected.std(ddof=0) + 1e-8)

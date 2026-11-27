@@ -21,6 +21,7 @@ while the DUA is pending.
 
 from __future__ import annotations
 
+import warnings
 from pathlib import Path
 
 import numpy as np
@@ -117,10 +118,12 @@ def load_terra_export(export_dir: str | Path) -> dict[str, pd.DataFrame]:
     """
     export_dir = Path(export_dir)
     found: dict[str, list[pd.DataFrame]] = {}
+    consumed: set[str] = set()
     for cohort in COHORTS:
         for view in VIEWS:
             path = export_dir / export_filename(cohort, view)
             if path.exists():
+                consumed.add(path.name)
                 # subject_id is an opaque identifier, never a quantity: read it
                 # as text so that zero-padded IDs (e.g. "0007") are not
                 # silently rewritten to "7" and stop matching the published
@@ -132,15 +135,41 @@ def load_terra_export(export_dir: str | Path) -> dict[str, pd.DataFrame]:
                 df = df.set_index("subject_id")
                 df.attrs["cohort"] = cohort
                 found.setdefault(view, []).append(df)
+    unstaged = sorted(
+        path.name for path in export_dir.glob("*.tsv") if path.name not in consumed
+    )
     if not found:
+        extra = (
+            f" {len(unstaged)} TSV file(s) are present but do not match the "
+            f"expected <COHORT>_<view>.tsv layout: {unstaged}."
+            if unstaged
+            else ""
+        )
         raise AMPPDDataNotFoundError(
             f"No AMP-PD Terra export TSVs found under {export_dir} "
-            f"(expected files like {export_filename('PPMI', 'clinical')}). "
+            f"(expected files like {export_filename('PPMI', 'clinical')})."
+            f"{extra} "
             f"AMP-PD Tier 2 data requires an approved DUA and a Terra "
             f"workspace — see {DATA_ACCESS_DOC} for access steps. Until "
             "then, use `simulate_semi_synthetic` / "
             "`scripts/prepare_amppd.py --semi-synthetic` for a documented "
             "semi-synthetic stand-in."
+        )
+    if unstaged:
+        # Exports that do not match the canonical <COHORT>_<view>.tsv layout
+        # are not staged, which would drop a whole cohort from the analysis
+        # without a trace. LCC is the case that matters here: docs/DATA_ACCESS.md
+        # lists LCC among the AMP-PD cohorts to harmonize, but it is not in
+        # the canonical COHORTS list yet, so its exports land here.
+        warnings.warn(
+            f"{len(unstaged)} TSV file(s) under {export_dir} were NOT "
+            f"staged because they do not match the expected "
+            f"<COHORT>_<view>.tsv layout: {unstaged}. Expected cohorts: "
+            f"{list(COHORTS)}; expected views: {list(VIEWS)}. Their "
+            "subjects are absent from the staged data — add the cohort to "
+            "pd_subtypes.amppd.COHORTS, or rename the file, if they are "
+            f"meant to be part of this analysis (see {DATA_ACCESS_DOC}).",
+            UserWarning,
         )
     views = {view: pd.concat(frames) for view, frames in found.items()}
     # A subject's cohort is a property of the subject, not of the view it
