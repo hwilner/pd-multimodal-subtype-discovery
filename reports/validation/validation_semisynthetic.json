@@ -1,0 +1,74 @@
+{
+  "scope": "semi-synthetic stand-in from published summary statistics; NOT real participant data",
+  "report_contract": "docs/REPRODUCIBILITY_THRESHOLDS.md, reports/validation/ contract (issue #18); demo-track dress rehearsal on the stand-in",
+  "thresholds_version": {
+    "document": "docs/REPRODUCIBILITY_THRESHOLDS.md",
+    "status": "PROPOSAL - pending owner adoption",
+    "amendment_history": [
+      "2026-11-27 initial proposal (automation run)"
+    ],
+    "thresholds": {
+      "ari_replicated": 0.5,
+      "ari_partial": 0.3,
+      "signature_replicated": 0.8,
+      "signature_partial": 0.6
+    }
+  },
+  "label_matching": "Assignment ARI is computed against the stand-in's planted subtype labels (available because the generator is synthetic). The real-data contract reference is an independent re-clustering of the held-out cohort; the planted-label reference is the stand-in's upper bound on that quantity. Signature label matching is the greedy maximum-correlation match implemented by pd_subtypes.reproducibility.subtype_signature_correlation.",
+  "generator": {
+    "seed": 0,
+    "n_per_cohort": 80,
+    "n_subtypes": 2
+  },
+  "train_cohort": "PPMI",
+  "held_out_cohorts": {
+    "PDBP": {
+      "n_subjects": 80,
+      "assignment_ari": 0.94999070489,
+      "signature_correlations_per_subtype": {
+        "0": 0.997369288358,
+        "1": 0.997369288358
+      },
+      "min_signature_correlation": 0.997369288358,
+      "mean_signature_correlation": 0.997369288358,
+      "verdict": "replicated",
+      "ari_tier": "replicated",
+      "signature_tier": "replicated",
+      "pattern": "concordant",
+      "soft_assignment_confidence": {
+        "note": "diagnostic, not a gate - does not enter the verdict (docs/REPRODUCIBILITY_THRESHOLDS.md)",
+        "mean": 0.77290470391,
+        "median": 0.802511657347,
+        "frac_ge_0_9": 0.0,
+        "frac_le_0_6": 0.0375
+      }
+    },
+    "BioFIND": {
+      "n_subjects": 80,
+      "assignment_ari": 1.0,
+      "signature_correlations_per_subtype": {
+        "0": 0.989693599876,
+        "1": 0.989693599876
+      },
+      "min_signature_correlation": 0.989693599876,
+      "mean_signature_correlation": 0.989693599876,
+      "verdict": "replicated",
+      "ari_tier": "replicated",
+      "signature_tier": "replicated",
+      "pattern": "concordant",
+      "soft_assignment_confidence": {
+        "note": "diagnostic, not a gate - does not enter the verdict (docs/REPRODUCIBILITY_THRESHOLDS.md)",
+        "mean": 0.785229525488,
+        "median": 0.804878420759,
+        "frac_ge_0_9": 0.0,
+        "frac_le_0_6": 0.0375
+      }
+    }
+  },
+  "overall_claim_rule": "'the subtypes replicate across cohorts' may be claimed only if every held-out cohort reaches 'replicated' (docs/REPRODUCIBILITY_THRESHOLDS.md)",
+  "claim_supported_on_stand_in": true,
+  "stand_in_caveat": "ceiling check only - planted structure under idealized conditions; not calibration and not a real-data finding",
+  "missing_cohorts": [
+    "LCC (absent from the stand-in generator; present in the real-data Table 7 contract of docs/RESULTS.md)"
+  ]
+}
