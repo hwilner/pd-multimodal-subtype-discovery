@@ -1,18 +1,18 @@
 # Results
 
-**Generated 2026-11-27 by executing this repository's own test suite against
+**Generated 2026-12-07 by executing this repository's own test suite against
 the head of this change set in a fresh clone of the repository.**
 
 ## Verification run
 
 | Metric | Value |
 |---|---|
-| Tests passed | **51** |
+| Tests passed | **82** |
 | Tests failed | 0 |
 | Errors | 0 |
 | Skipped | 0 |
-| Wall clock | 16.4 s (pytest-reported) |
-| Environment | Python 3.11.2, Linux x86_64, CPU-only, no GPU; numpy 2.4.6, pandas 3.1.1, scipy 1.17.1, scikit-learn 1.9.1, pytest 9.2.0 |
+| Wall clock | 5.21 s (pytest-reported) |
+| Environment | Python 3.12.12, Linux x86_64, CPU-only, no GPU; numpy 2.2.5, pandas 2.3.2, scipy 1.16.2, scikit-learn 1.7.2, pytest 9.2.0 |
 
 Reproduce with:
 
@@ -22,24 +22,31 @@ PYTHONPATH=$PWD:$PWD/src pytest -q
 
 ## What this establishes
 
-- The code imports cleanly and **51 tests pass with 0 failures**.
+- The code imports cleanly and **82 tests pass with 0 failures**.
 - That is real evidence, and it is the kind of evidence this project previously
   lacked.
 - The 14 tests added on 2026-11-27 were checked to be able to **fail**: run
-  against the pre-fix source, 9 of them failed. A check that cannot fail is
-  not coverage.
+  against the pre-fix source, 9 of them failed. The 10 tests added on
+  2026-12-07 (issue #18 demo track) were checked the same way: flipping one
+  verdict in the committed validation JSON fails 4 of them, disabling the
+  script's refuse-to-write guard fails the divergence test, and mutating a
+  per-subtype value in `docs/RESULTS.md` Table 3c fails the doc-consistency
+  test. A check that cannot fail is not coverage.
 - The committed semi-synthetic artifacts in `reports/` and `results/` were
-  regenerated from the current source and are **byte-identical** to the
-  committed files, with one exception noted below:
+  regenerated from the current source in this environment and are
+  **byte-identical** to the committed files, all eleven of them:
   `reports/qc_report_semisynthetic.csv`,
-  `results/agreement/agreement_semisynthetic.json`,
-  `results/agreement/contingency_semisynthetic.csv`,
+  `reports/subtyping_summary.json`,
+  `reports/subtype_counts_by_cohort.csv` (re-derived from the regenerated
+  assignments),
   `reports/harmonization/qc_semisynthetic.json`,
   `reports/harmonization/qc_semisynthetic.md`,
+  `results/agreement/agreement_semisynthetic.json`,
+  `results/agreement/contingency_semisynthetic.csv`,
+  `reports/validation/validation_semisynthetic.json`,
+  `reports/validation/validation_semisynthetic.md`,
   `reports/paper1/tables_1_to_3_semisynthetic.md` and
-  `reports/paper1/figure2_cross_cohort_demo.svg` all match exactly;
-  `reports/subtyping_summary.json` does not, for the reason given under
-  "Negative and unverified results".
+  `reports/paper1/figure2_cross_cohort_demo.svg`.
 
 ## What this does NOT establish
 
@@ -56,6 +63,9 @@ PYTHONPATH=$PWD:$PWD/src pytest -q
   show that the public entry points reject inputs they cannot handle; they say
   nothing about whether the harmonization, subtyping or agreement procedures
   are the right ones for Parkinson's disease.
+- **The validation report's "replicated" verdicts are not a finding.** They are
+  the documented ceiling check of the proposed decision rule on a stand-in
+  with planted structure; the real-data report remains gated on #11 <- #5.
 
 ## Negative and unverified results
 
@@ -65,14 +75,18 @@ Recorded explicitly, so they are not mistaken for successes:
   described in the README or `docs/` was not re-derived here.
 - **The test suite passing is not evidence the research is correct.** It is
   evidence the code is internally consistent.
-- **One committed artifact does not reproduce bit-for-bit across environments.**
-  `reports/subtyping_summary.json` carries the two `signature_correlation`
-  values at a last-ULP difference from the committed values
-  (e.g. `0.9973692883582175` vs `0.9973692883582177`) on this machine's
-  numpy 2.4.6 / scikit-learn 1.9.1. The drift is present with and without the
-  2026-11-27 changes and is attributable to the BLAS/linear-algebra version,
-  not to the committed numbers being wrong. The values are stable to the three
-  decimal places the tables quote.
+- **One committed artifact does not reproduce bit-for-bit across all
+  environments.** `reports/subtyping_summary.json` carries the two
+  `signature_correlation` values at a last-ULP difference from the committed
+  values (e.g. `0.9973692883582175` vs `0.9973692883582177`) on numpy 2.4.6 /
+  scikit-learn 1.9.1 (measured 2026-11-27); in this environment
+  (numpy 2.2.5) it matches byte-for-byte. The drift is attributable to the
+  BLAS/linear-algebra version, not to the committed numbers being wrong, and
+  the values are stable to the three decimal places the tables quote. The
+  2026-12-07 validation artifacts record metrics at 12 decimal places
+  precisely so this drift can neither break their byte-parity nor flip a
+  verdict (every verdict input is also required to sit at least 1e-6 from
+  its decision boundary).
 
 ## Reproducing
 

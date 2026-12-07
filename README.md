@@ -63,10 +63,12 @@ No real-data analysis has been run yet: it is gated on the AMP-PD Tier 2 DUA (is
 | `scripts/run_subtyping.py` | One-command pipeline: harmonize → SuStaIn subtypes/stages → multi-view consensus comparator → cross-cohort reproducibility; writes `reports/subtype_assignments.csv` + `reports/subtyping_summary.json`. |
 | `scripts/run_harmonization_qc.py` | Issue #17 demo track: pre/post-harmonization batch-effect QC report on the semi-synthetic stand-in -> `reports/harmonization/`. |
 | `scripts/run_agreement.py` | Issue #16 demo track: SuStaIn vs multi-view agreement quantification, verified against the committed summary -> `results/agreement/`. |
+| `scripts/run_validation.py` | Issue #18 demo track: cross-cohort reproducibility validation report (verdicts under the proposed thresholds, per-subtype signatures, soft-assignment confidence), verified against the committed summary with boundary-drift guards -> `reports/validation/`. |
 | `tests/` | Pytest suite validating the full pipeline on synthetic data (harmonization removes planted batch shifts; SuStaIn recovers planted subtypes; assignment transfers across cohorts) plus Terra-export staging tests on semi-synthetic fixtures. It also pins the input contracts of the public entry points: an unlabelled subject, views that do not cover the same subjects, and export files the stager cannot recognise are all rejected with an actionable error instead of being silently absorbed. |
 | `reports/` | Small derived results from the semi-synthetic validation run (QC report, per-cohort subtype counts, summary metrics). Not real participant data. |
 | `reports/harmonization/` | Issue #17 demo-track QC outputs (measured pre/post batch diagnostics, semi-synthetic). |
 | `results/agreement/` | Issue #16 demo-track agreement outputs (ARI, contingency, discordance; semi-synthetic). |
+| `reports/validation/` | Issue #18 demo-track validation report (reproducibility verdicts + confidence diagnostics; semi-synthetic ceiling check under the proposed thresholds). |
 | `reports/paper1/` | Paper 1 results package (demo track): one-command regeneration of Tables 1–3 and the demo cross-cohort figure from the committed artifacts (`make_tables.py` / `make_figures.py`), byte-parity tested. |
 | `docs/` | Research status, AMP-PD data-access steps, methods scope, and contribution guidance. |
 | `.github/` | CI workflow (pytest, Python 3.10–3.12), task issue template, and repo-card PR template. |
@@ -78,7 +80,7 @@ pip install -e ".[dev]"
 python -m pytest -q
 ```
 
-Latest verification: **72 passed / 0 failed** on `main` + the 2026-11-27 reproducibility-thresholds change set (Python 3.12; see `docs/RESULTS.md` Table 9). CI runs the same suite on Python 3.10–3.12 (`.github/workflows/ci.yml`).
+Latest verification: **82 passed / 0 failed** on `main` + the 2026-12-07 validation-report change set (Python 3.12; see `docs/RESULTS.md` Table 9). CI runs the same suite on Python 3.10–3.12 (`.github/workflows/ci.yml`).
 
 ## One-command pipeline
 
