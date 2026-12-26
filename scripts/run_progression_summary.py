@@ -280,7 +280,7 @@ def render_markdown(report: dict) -> str:
         "| Stage | "
         + " | ".join(f"Subtype {sub['subtype']}" for sub in report["subtypes"])
         + " |",
-        "|---|---|" + "---|" * (len(report["subtypes"]) - 1),
+        "|---|" + "---|" * len(report["subtypes"]),
     ]
     n_stages = report["n_stages"]
     for stage in range(n_stages + 1):

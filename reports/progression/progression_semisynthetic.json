@@ -1,0 +1,169 @@
+{
+  "scope": "semi-synthetic stand-in from published summary statistics; NOT real participant data",
+  "report_purpose": "issue #15 demo track: committed source artifact for the Paper 1 demo Figure 1 (reports/paper1/make_figure1.py); reporting only, no method changes",
+  "generator": {
+    "seed": 0,
+    "n_per_cohort": 80,
+    "n_subtypes": 2
+  },
+  "verification": {
+    "committed_summary": "reports/subtyping_summary.json",
+    "sustain_log_likelihood": -4097.824547397406,
+    "sustain_log_likelihood_tolerance": 1e-09,
+    "sustain_vs_consensus_ari": 0.409436110487,
+    "ari_tolerance": 1e-12
+  },
+  "n_subjects": 240,
+  "n_features": 12,
+  "n_stages": 12,
+  "feature_views": {
+    "mds_updrs3": "clinical",
+    "neg_moca": "clinical",
+    "rbd_screen": "clinical",
+    "gds": "clinical",
+    "neg_caudate_vol": "imaging",
+    "neg_putamen_vol": "imaging",
+    "neg_cortical_thick": "imaging",
+    "neg_caudate_sbr": "datscan",
+    "neg_putamen_sbr": "datscan",
+    "neg_abeta": "csf",
+    "p_tau": "csf",
+    "alpha_syn_total": "csf"
+  },
+  "fitted_vs_planted_ari": 0.918061950155,
+  "subtypes": [
+    {
+      "subtype": 0,
+      "n_subjects": 126,
+      "event_order": [
+        "neg_caudate_sbr",
+        "mds_updrs3",
+        "neg_putamen_sbr",
+        "rbd_screen",
+        "neg_putamen_vol",
+        "gds",
+        "neg_caudate_vol",
+        "neg_cortical_thick",
+        "neg_moca",
+        "p_tau",
+        "alpha_syn_total",
+        "neg_abeta"
+      ],
+      "stage_histogram": [
+        11,
+        11,
+        7,
+        15,
+        21,
+        12,
+        13,
+        17,
+        11,
+        5,
+        1,
+        2,
+        0
+      ],
+      "median_stage": 4.0,
+      "planted_match": {
+        "planted_subtype": 0,
+        "position_kendall_tau": 0.848484848485,
+        "early_event_overlap": 4,
+        "recovered_early_events": [
+          "neg_caudate_sbr",
+          "mds_updrs3",
+          "neg_putamen_sbr",
+          "rbd_screen"
+        ],
+        "planted_early_events": [
+          "neg_putamen_sbr",
+          "neg_caudate_sbr",
+          "mds_updrs3",
+          "rbd_screen"
+        ]
+      }
+    },
+    {
+      "subtype": 1,
+      "n_subjects": 114,
+      "event_order": [
+        "neg_abeta",
+        "alpha_syn_total",
+        "p_tau",
+        "neg_moca",
+        "neg_cortical_thick",
+        "neg_caudate_vol",
+        "gds",
+        "neg_putamen_vol",
+        "rbd_screen",
+        "neg_putamen_sbr",
+        "mds_updrs3",
+        "neg_caudate_sbr"
+      ],
+      "stage_histogram": [
+        1,
+        4,
+        9,
+        20,
+        16,
+        23,
+        21,
+        10,
+        6,
+        3,
+        1,
+        0,
+        0
+      ],
+      "median_stage": 5.0,
+      "planted_match": {
+        "planted_subtype": 1,
+        "position_kendall_tau": 0.727272727273,
+        "early_event_overlap": 4,
+        "recovered_early_events": [
+          "neg_abeta",
+          "alpha_syn_total",
+          "p_tau",
+          "neg_moca"
+        ],
+        "planted_early_events": [
+          "neg_abeta",
+          "p_tau",
+          "alpha_syn_total",
+          "neg_moca"
+        ]
+      }
+    }
+  ],
+  "planted_sequences": {
+    "0": [
+      "neg_putamen_sbr",
+      "neg_caudate_sbr",
+      "mds_updrs3",
+      "rbd_screen",
+      "gds",
+      "neg_putamen_vol",
+      "neg_caudate_vol",
+      "neg_moca",
+      "neg_cortical_thick",
+      "alpha_syn_total",
+      "p_tau",
+      "neg_abeta"
+    ],
+    "1": [
+      "neg_abeta",
+      "p_tau",
+      "alpha_syn_total",
+      "neg_moca",
+      "neg_cortical_thick",
+      "neg_caudate_vol",
+      "rbd_screen",
+      "neg_putamen_sbr",
+      "mds_updrs3",
+      "neg_caudate_sbr",
+      "gds",
+      "neg_putamen_vol"
+    ]
+  },
+  "caveats": "Demo-track dress rehearsal on the stand-in: planted-structure recovery under idealized conditions is a pipeline-validation property of the synthetic generator, not a Parkinson's disease finding. The simplified committed SuStaIn model estimates a single best event sequence per subtype and no sequence (positional) uncertainty; the positional-variance panels of the planned real-data Figure 1 are an issue #12 item."
+}
