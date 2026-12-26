@@ -180,14 +180,13 @@ Later tasks (e.g., comparing progression slopes between subtypes
 territory) force a choice:
 
 - **Parametric** (e.g., linear mixed-effects models for longitudinal slopes):
-  assume a functional form for the errors/random effects and use the design
-  natively. *Pros:* efficient, interpretable, handles repeated measures and
-  uneven follow-up. *Cons:* wrong distributional assumptions → wrong
-  p-values.
+  assume a functional form and a distribution for errors/random effects.
+  *Pros:* efficient, interpretable, handles repeated measures and uneven
+  follow-up natively. *Cons:* wrong assumptions → wrong p-values.
 - **Non-parametric / robust** (permutation tests, rank-based tests like
   Mann–Whitney/Kruskal–Wallis, bootstrap CIs): few or no distributional
   assumptions. *Pros:* trustworthy under weird distributions and outliers.
-  *Cons:* less power, and awkward for covariates/repeated measures.
+  *Cons:* less power, harder to adjust for covariates/repeated measures.
 
 **Choice rule (planned):** start with the parametric model (linear mixed
 model for slopes), then **check residuals** — normality (Q–Q plot),
@@ -202,11 +201,11 @@ flowchart TD
     Q["Compare progression slopes<br/>between subtypes?"] --> A["Fit linear mixed-effects model<br/>(parametric)"]
     A --> R{"Residual diagnostics OK?<br/>(normality, constant variance,<br/>no dominating outliers)"}
     R -- Yes --> P["Report parametric result"]
-    R -- No / small n --> N["Permutation/rank-based tests<br/>(non-parametric)"]
-    P --> D{"Methods agree?"}
-    N --> D
-    D -- Yes --> C["Report concordant result"]
-    D -- No --> E["Report both + flag assumption sensitivity"]
+    R -- No / small n --> N["Permutation or rank-based test<br/>(non-parametric fallback)"]
+    N --> C{"Both agree?"}
+    P --> C
+    C -- Yes --> D["Report concordant result"]
+    C -- No --> E["Report both + flag assumption sensitivity"]
 ```
 
 ### Discover-in-one-cohort, test-in-another

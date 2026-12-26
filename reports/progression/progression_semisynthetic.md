@@ -41,7 +41,7 @@ Per-subtype SuStaIn event orderings and stage distributions on the documented se
 **Stage distributions** (subjects per SuStaIn stage):
 
 | Stage | Subtype 0 | Subtype 1 |
-|---|---|---|---|
+|---|---|---|
 | 0 | 11 | 1 |
 | 1 | 11 | 4 |
 | 2 | 7 | 9 |
