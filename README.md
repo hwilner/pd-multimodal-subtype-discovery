@@ -82,7 +82,7 @@ pip install -e ".[dev]"
 python -m pytest -q
 ```
 
-Latest verification: **94 passed / 0 failed** on `main` + the 2026-12-26 progression-figure change set (Python 3.12; see `docs/RESULTS.md` Table 9). CI runs the same suite on Python 3.10–3.12 (`.github/workflows/ci.yml`).
+Latest verification: **103 passed / 0 failed** on `main` + the 2026-12-31 pre-registered-scaffolding guard change set (Python 3.12; see `docs/RESULTS.md` Table 9). CI runs the same suite on Python 3.10–3.12 (`.github/workflows/ci.yml`).
 
 ## One-command pipeline
 

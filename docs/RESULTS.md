@@ -244,6 +244,7 @@ programme visit. The 2026-11-02 row reproduces the record in the root
 | 2026-12-03 | main @ 7c83203 | **72 passed / 0 failed / 0 skipped** | 3.85 s | Python 3.12.12, CPU, numpy 2.2.5, pandas 2.3.2, scipy 1.16.2, scikit-learn 1.7.2, pytest 9.2.0 |
 | 2026-12-07 | main @ ba451ba + this change set | **82 passed / 0 failed / 0 skipped** | 5.21 s | Python 3.12.12, CPU, numpy 2.2.5, pandas 2.3.2, scipy 1.16.2, scikit-learn 1.7.2, pytest 9.2.0 |
 | 2026-12-26 | main @ dfbe068 + this change set | **94 passed / 0 failed / 0 skipped** | 6.88 s | Python 3.12.12, CPU, numpy 2.2.5, pandas 2.3.2, scipy 1.16.2, scikit-learn 1.7.2, pytest 9.2.0 |
+| 2026-12-31 | main @ 35358bd + this change set | **103 passed / 0 failed / 0 skipped** | 6.52 s | Python 3.12.12, CPU, numpy 2.2.5, pandas 2.3.2, scipy 1.16.2, scikit-learn 1.7.2, pytest 9.2.0 |
 
 The 2026-11-27 run was executed in a fresh clone of the repository, and the
 14 tests it added were verified to be able to fail (9 of them fail against the
@@ -307,6 +308,23 @@ a measured recomputation of the committed stand-in run (event orderings,
 stage distributions, planted-recovery diagnostics), labelled
 semi-synthetic; no real-data number was measured, simulated, or
 estimated.
+
+The 2026-12-31 run (automation visit; pre-registered-scaffolding
+integrity guards, `tests/test_preregistered_placeholders.py`) was
+executed in a fresh clone at `35358bd` plus the change set. The 9 tests
+it added were verified able to fail — six mutations each failed the
+suite as designed: a `_Placeholder._` marker removed from Table 5;
+rendered result rows injected into the Table 6 placeholder block; a
+participant-data mention stripped of its negation; a demo figure renamed without
+its `demo` infix; an image link injected into a planned-figure block;
+and the README no-real-data status line flipped to a completion claim.
+The guards pin the pre-registered real-data scaffolding (Tables 4-8 and
+planned Figures 1-2: marked, issue-authorized, unfilled) and the
+demo-track scope language until the gating chain (#5 <- #2/#9 -> ...)
+lands. All fourteen committed semi-synthetic artifacts regenerated
+byte-identically in this environment (numpy 2.2.5). No result was
+measured, simulated, or estimated; the guards protect documentation
+integrity only.
 
 Heavy compute (real AMP-PD harmonization #2/#14, SuStaIn grid #12, cross-cohort
 validation #3/#18, reproducibility re-run #19): **deferred (needs

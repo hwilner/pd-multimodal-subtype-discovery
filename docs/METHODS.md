@@ -32,7 +32,7 @@ new to you.
 data*): 240 subjects × 3 cohorts, 12 features, 2 planted subtypes recovered;
   cross-cohort assignment ARI 0.95 (PDBP) / 1.0 (BioFIND), signature
   correlations ≥ 0.99 — see `reports/subtyping_summary.json`.
-- **Tests**: 94 green pytest tests covering harmonization (removes planted
+- **Tests**: 103 green pytest tests covering harmonization (removes planted
   batch shifts), SuStaIn (recovers planted subtypes), cross-cohort transfer,
   Terra staging, input-contract enforcement, the proposed reproducibility
   decision rule, and the Paper 1 demo-track results package (byte-parity,
@@ -245,7 +245,7 @@ how cohort and subtype distributions overlap before claiming success.
 
 ```bash
 pip install -e ".[dev]"
-python -m pytest -q                                    # 94 tests
+python -m pytest -q                                    # 103 tests
 python scripts/prepare_amppd.py --semi-synthetic --out data/prepared
 python scripts/run_subtyping.py --prepared data/prepared   # writes reports/
 ```
