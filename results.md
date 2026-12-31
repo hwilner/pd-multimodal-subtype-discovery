@@ -1,17 +1,17 @@
 # Results
 
-**Generated 2026-12-26 by executing this repository's own test suite against
+**Generated 2026-12-31 by executing this repository's own test suite against
 the head of this change set in a fresh clone of the repository.**
 
 ## Verification run
 
 | Metric | Value |
 |---|---|
-| Tests passed | **94** |
+| Tests passed | **103** |
 | Tests failed | 0 |
 | Errors | 0 |
 | Skipped | 0 |
-| Wall clock | 6.88 s (pytest-reported) |
+| Wall clock | 6.52 s (pytest-reported) |
 | Environment | Python 3.12.12, Linux x86_64, CPU-only, no GPU; numpy 2.2.5, pandas 2.3.2, scipy 1.16.2, scikit-learn 1.7.2, pytest 9.2.0 |
 
 Reproduce with:
@@ -22,7 +22,7 @@ PYTHONPATH=$PWD:$PWD/src pytest -q
 
 ## What this establishes
 
-- The code imports cleanly and **94 tests pass with 0 failures**.
+- The code imports cleanly and **103 tests pass with 0 failures**.
 - That is real evidence, and it is the kind of evidence this project previously
   lacked.
 - The 14 tests added on 2026-11-27 were checked to be able to **fail**: run
@@ -37,8 +37,15 @@ PYTHONPATH=$PWD:$PWD/src pytest -q
   log-likelihood or ARI triggers the script's refuse-to-write guard, and
   changing one stage-histogram count (11 to 12) in a scratch copy of the
   source JSON fails 5 of the new tests (figure values, count consistency,
-  byte parity, markdown quotation, recomputation equality). A check that
-  cannot fail is not coverage.
+  byte parity, markdown quotation, recomputation equality). The 9 tests
+  added on 2026-12-31 (`tests/test_preregistered_placeholders.py`,
+  guarding the pre-registered real-data scaffolding) were checked the
+  same way: a `_Placeholder._` marker removed from Table 5, rendered
+  rows injected into the Table 6 placeholder block, a
+  participant-data mention stripped of its negation, a demo figure renamed without its `demo`
+  infix, an image link injected into a planned-figure block, and the
+  README no-real-data status line flipped — each fails the suite as
+  designed. A check that cannot fail is not coverage.
 - The committed semi-synthetic artifacts in `reports/` and `results/` were
   regenerated from the current source in this environment and are
   **byte-identical** to the committed files, all fourteen of them:
